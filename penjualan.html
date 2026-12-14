@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catat transaksi penjualan CompuStock.">
+    <title>Penjualan | CompuStock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/storage.js" defer></script>
+    <script src="js/penjualan.js" defer></script>
+</head>
+<body>
+
+    <header class="sidebar">
+        <div class="brand">
+            <h2>CompuStock</h2>
+            <p>Computer &amp; Accessories</p>
+        </div>
+
+        <nav class="navigation" aria-label="Navigasi utama">
+            <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="produk.html">Data Produk</a></li>
+                <li><a href="penjualan.html" class="active">Penjualan</a></li>
+                <li><a href="riwayat.html">Riwayat Penjualan</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="page-kicker">Point of Sale</p>
+                <h1>Transaksi Penjualan</h1>
+                <p>Pilih produk, susun keranjang, dan proses pembayaran dengan cepat.</p>
+            </div>
+        </header>
+
+        <section class="pos-layout" aria-label="Area transaksi penjualan">
+
+            <section class="pos-products-panel" aria-labelledby="judul-katalog-pos">
+                <div class="section-header">
+                    <h2 id="judul-katalog-pos">Katalog Produk</h2>
+                    <p>Pilih produk yang akan ditambahkan ke keranjang.</p>
+                </div>
+
+                <div class="pos-search">
+                    <input
+                        type="search"
+                        id="cariProdukPenjualan"
+                        placeholder="Cari nama, kode, atau kategori produk..."
+                        aria-label="Cari produk untuk transaksi"
+                    >
+                </div>
+
+                <div id="katalogPenjualan" class="pos-product-grid">
+                    <div class="empty-products">Belum ada produk tersedia.</div>
+                </div>
+
+                <div class="pos-add-form">
+                    <h3>Tambah ke Keranjang</h3>
+
+                    <form id="formTambahKeranjang">
+                        <div class="pos-form-fields">
+                            <div class="form-group">
+                                <label for="pilihProduk">Produk Dipilih</label>
+                                <select id="pilihProduk" required>
+                                    <option value="">Pilih produk</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jumlahBeli">Jumlah</label>
+                                <input
+                                    type="number"
+                                    id="jumlahBeli"
+                                    min="1"
+                                    step="1"
+                                    value="1"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btnTambahKeranjang">Tambah ke Keranjang</button>
+                    </form>
+                </div>
+            </section>
+
+            <aside class="pos-cart-panel" aria-labelledby="judul-keranjang">
+                <div class="section-header">
+                    <h2 id="judul-keranjang">Keranjang Belanja</h2>
+                    <p>Periksa item sebelum transaksi diproses.</p>
+                </div>
+
+                <div class="pos-cart-content">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Produk</th>
+                                    <th>Harga</th>
+                                    <th>Jumlah</th>
+                                    <th>Subtotal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelKeranjang">
+                                <tr>
+                                    <td colspan="6">Keranjang masih kosong.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="pos-payment">
+                    <div class="payment-row">
+                        <span>Total Item</span>
+                        <strong id="totalItem">0</strong>
+                    </div>
+
+                    <div class="payment-row payment-total">
+                        <span>Total Pembayaran</span>
+                        <strong id="totalBelanja">Rp0</strong>
+                    </div>
+
+                    <button type="button" id="btnProsesTransaksi" disabled>Proses Transaksi</button>
+                </div>
+            </aside>
+
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 CompuStock. Inventory and Sales Management.</p>
+            <p>Workspace operasional toko komputer.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

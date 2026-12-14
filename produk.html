@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kelola data produk dan persediaan CompuStock.">
+    <title>Data Produk | CompuStock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-4.1.0.min.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/produk.js" defer></script>
+</head>
+<body>
+
+    <header class="sidebar">
+        <div class="brand">
+            <h2>CompuStock</h2>
+            <p>Computer &amp; Accessories</p>
+        </div>
+
+        <nav class="navigation" aria-label="Navigasi utama">
+            <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="produk.html" class="active">Data Produk</a></li>
+                <li><a href="penjualan.html">Penjualan</a></li>
+                <li><a href="riwayat.html">Riwayat Penjualan</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="page-kicker">Manajemen Inventori</p>
+                <h1>Data Produk</h1>
+                <p>Kelola katalog, harga, dan persediaan barang yang tersedia di toko.</p>
+            </div>
+        </header>
+
+        <section class="content-section" aria-labelledby="judul-form-produk">
+            <div class="section-header">
+                <h2 id="judul-form-produk">Formulir Produk</h2>
+                <p>Tambahkan produk baru atau perbarui informasi produk yang sudah ada.</p>
+            </div>
+
+            <form id="formProduk">
+                <input type="hidden" id="idProduk">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="kodeProduk">Kode Produk</label>
+                        <input
+                            type="text"
+                            id="kodeProduk"
+                            placeholder="Contoh: KB001"
+                            maxlength="20"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="namaProduk">Nama Produk</label>
+                        <input
+                            type="text"
+                            id="namaProduk"
+                            placeholder="Masukkan nama produk"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kategoriProduk">Kategori</label>
+                        <select id="kategoriProduk" required>
+                            <option value="">Pilih kategori</option>
+                            <option value="Keyboard">Keyboard</option>
+                            <option value="Mouse">Mouse</option>
+                            <option value="Monitor">Monitor</option>
+                            <option value="Komponen PC">Komponen PC</option>
+                            <option value="Penyimpanan">Penyimpanan</option>
+                            <option value="Jaringan">Jaringan</option>
+                            <option value="Aksesori">Aksesori</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hargaProduk">Harga Produk (Rp)</label>
+                        <input
+                            type="number"
+                            id="hargaProduk"
+                            placeholder="Contoh: 250000"
+                            min="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stokProduk">Jumlah Stok</label>
+                        <input
+                            type="number"
+                            id="stokProduk"
+                            placeholder="Masukkan jumlah stok"
+                            min="0"
+                            step="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gambarProduk">Gambar Produk</label>
+                        <input
+                            type="text"
+                            id="gambarProduk"
+                            placeholder="assets/products/keyboard.jpg"
+                        >
+                        <small class="form-hint">Gunakan path folder <code>assets/products/</code> atau URL gambar yang valid.</small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="btnSimpanProduk">Simpan Produk</button>
+                    <button type="button" id="btnResetProduk">Reset</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="content-section" aria-labelledby="judul-daftar-produk">
+            <div class="section-header">
+                <h2 id="judul-daftar-produk">Daftar Produk</h2>
+                <p>Telusuri dan kelola seluruh barang yang terdaftar di katalog.</p>
+            </div>
+
+            <div class="filter-bar">
+                <input
+                    type="search"
+                    id="cariProduk"
+                    placeholder="Cari nama atau kode produk..."
+                    aria-label="Cari produk"
+                >
+                <select id="filterKategori" aria-label="Filter kategori">
+                    <option value="">Semua Kategori</option>
+                    <option value="Keyboard">Keyboard</option>
+                    <option value="Mouse">Mouse</option>
+                    <option value="Monitor">Monitor</option>
+                    <option value="Komponen PC">Komponen PC</option>
+                    <option value="Penyimpanan">Penyimpanan</option>
+                    <option value="Jaringan">Jaringan</option>
+                    <option value="Aksesori">Aksesori</option>
+                </select>
+            </div>
+
+            <div id="tabelProduk" class="product-grid">
+                <div class="empty-products">Belum ada produk yang tersedia.</div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 CompuStock. Inventory and Sales Management.</p>
+            <p>Workspace operasional toko komputer.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
