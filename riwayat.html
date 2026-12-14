@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Riwayat transaksi penjualan CompuStock.">
+    <title>Riwayat Penjualan | CompuStock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/storage.js" defer></script>
+    <script src="js/riwayat.js" defer></script>
+</head>
+<body>
+
+    <header class="sidebar">
+        <div class="brand">
+            <h2>CompuStock</h2>
+            <p>Computer &amp; Accessories</p>
+        </div>
+
+        <nav class="navigation" aria-label="Navigasi utama">
+            <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="produk.html">Data Produk</a></li>
+                <li><a href="penjualan.html">Penjualan</a></li>
+                <li><a href="riwayat.html" class="active">Riwayat Penjualan</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="page-kicker">Catatan Transaksi</p>
+                <h1>Riwayat Penjualan</h1>
+                <p>Telusuri seluruh transaksi yang telah diproses dan tercatat di sistem.</p>
+            </div>
+        </header>
+
+        <section class="dashboard-summary" aria-label="Ringkasan penjualan">
+            <article class="summary-card">
+                <h3>Total Transaksi</h3>
+                <p id="jumlahTransaksi">0</p>
+            </article>
+
+            <article class="summary-card">
+                <h3>Total Pendapatan</h3>
+                <p id="pendapatanPenjualan">Rp0</p>
+            </article>
+        </section>
+
+        <section class="content-section history-content" aria-labelledby="judul-riwayat">
+            <div class="section-header">
+                <h2 id="judul-riwayat">Daftar Transaksi</h2>
+                <p>Gunakan pencarian ID atau filter tanggal untuk menemukan transaksi tertentu.</p>
+            </div>
+
+            <div class="filter-bar">
+                <input
+                    type="search"
+                    id="cariTransaksi"
+                    placeholder="Cari ID transaksi..."
+                    aria-label="Cari ID transaksi"
+                >
+                <input
+                    type="date"
+                    id="filterTanggal"
+                    aria-label="Filter tanggal transaksi"
+                >
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>ID Transaksi</th>
+                            <th>Tanggal</th>
+                            <th>Jumlah Item</th>
+                            <th>Total Pembayaran</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelRiwayat">
+                        <tr>
+                            <td colspan="5">Belum ada riwayat transaksi.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 CompuStock. Inventory and Sales Management.</p>
+            <p>Workspace operasional toko komputer.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
